@@ -1,6 +1,8 @@
 <div align="center">
   <img src="assets/icon.svg" alt="Claude Plugins logo" width="64" height="64">
   <h1>Claude Plugins<br><sub>Development &amp; Productivity Marketplace</sub></h1>
+  <a href="https://github.com/lukehollenback/claude-plugins/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/lukehollenback/claude-plugins/tests.yml?label=tests" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lukehollenback/claude-plugins" alt="License"></a>
 </div>
 
 A marketplace of development and productivity plugins built for Claude and Claude Code: spec-driven development with tests, standards for the stacks I build on, and skills for thinking and writing. Plugins are plain skills and hooks, synced to every Claude surface from [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
@@ -40,19 +42,8 @@ Plugins have no version numbers, so every commit counts as an update. Turn on au
 
 The `learning-loop` skill offers to save lessons as you work: preferences to cross-project memory, project gotchas to project memory, build steps to the project's `verify` skill. A lesson that belongs in a plugin is saved as a memory note starting `plugin-candidate:`, or filed as an issue labeled `learning`. In a session on this repo, the `review-learnings` skill collects the candidates and proposes changes for approval.
 
-## Repository
-
-```
-.claude-plugin/     the marketplace manifest, listing every plugin
-plugins/<name>/     one plugin each: .claude-plugin/plugin.json, skills/, and hooks/ if any
-assets/             the icon in this README
-docs/specs/         the spec; every acceptance criterion has a test
-tests/run.sh        the test suite (needs jq, python3 and the claude CLI)
-.claude/skills/     skills for working on this repo: verify, review-learnings
-```
-
 ## Development
 
-The spec is [`docs/specs/claude-plugins.md`](docs/specs/claude-plugins.md). Run the tests with `tests/run.sh`; CI runs them on every push.
+The spec is [`docs/specs/claude-plugins.md`](docs/specs/claude-plugins.md). Run the tests with `tests/run.sh` (needs `jq`, `python3` and the `claude` CLI); CI runs them on every push.
 
 The repository uses SHA-256 object ids, so clone it with a recent git, and expect tools that assume 40-character commit ids (such as `actions/checkout`) to fail.
