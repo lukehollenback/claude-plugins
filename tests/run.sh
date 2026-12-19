@@ -144,9 +144,12 @@ while IFS= read -r name; do
 done < <(jq -r '.plugins[] | select(.category == "productivity") | .name' "$MARKET")
 [[ -z "$s5_bad" ]] && pass "AC-S5 productivity plugins have no hooks or agents" || fail "AC-S5 productivity plugins have no hooks or agents" "$s5_bad"
 
-# AC-W1
-heading_report="$(python3 "$ROOT/tests/check-headings.py" "$ROOT" 2>&1)" || heading_report="heading checker crashed: $heading_report"
-[[ -z "$heading_report" ]] && pass "AC-W1 headings are Title Case or punctuated sentence case" || fail "AC-W1 headings are Title Case or punctuated sentence case" "$heading_report"
+# AC-W1, AC-W2
+md_report="$(python3 "$ROOT/tests/check-markdown.py" "$ROOT" 2>&1)" || md_report="markdown checker crashed: $md_report"
+w2="$(grep -E 'hard-wrapped|crashed' <<<"$md_report" || true)"
+w1="$(grep -v 'hard-wrapped' <<<"$md_report" || true)"
+[[ -z "$w1" ]] && pass "AC-W1 headings are Title Case or punctuated sentence case" || fail "AC-W1 headings are Title Case or punctuated sentence case" "$w1"
+[[ -z "$w2" ]] && pass "AC-W2 paragraphs and list items are soft-wrapped" || fail "AC-W2 paragraphs and list items are soft-wrapped" "$w2"
 
 echo
 echo "$PASS passed, $FAIL failed."

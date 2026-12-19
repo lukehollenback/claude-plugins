@@ -18,42 +18,25 @@ A centered block with the project's icon, then its name with a short subtitle:
 </div>
 ```
 
-- The icon is the project's own file, committed in the repo (the site favicon, the app
-  icon, or `assets/icon.svg`). It's a square, 64 by 64 in the header. If the project has
-  no icon, make a simple one in the same style: an SVG rounded square (`rx` about a
-  fifth of the width) with a bold fill and a single stroked line glyph in a dark color.
-  Never use another company's logo or trademark.
-- The subtitle says what the project is in a few words. Escape `&` as `&amp;` inside the
-  HTML.
+- The icon is the project's own file, committed in the repo (the site favicon, the app icon, or `assets/icon.svg`). It's a square, 64 by 64 in the header. If the project has no icon, make a simple one in the same style: an SVG rounded square (`rx` about a fifth of the width) with a bold fill and a single stroked line glyph in a dark color. Never use another company's logo or trademark.
+- The subtitle says what the project is in a few words. Escape `&` as `&amp;` inside the HTML.
 - Nothing else goes in the header: no badges, no tagline paragraph.
 
 ## Intro
 
-One plain paragraph straight after the header, with no heading of its own: what the
-project is, what it's built with, and where it lives (link the live URL or the install
-command's target if there is one).
+One plain paragraph straight after the header, with no heading of its own: what the project is, what it's built with, and where it lives (link the live URL or the install command's target if there is one).
 
 ## Sections
 
-- Headings follow the `heading-case` skill. Top-level sections are short Title Case names
-  that say what the section explains: `How It Fits Together`, `Repository`, `The Build`,
-  `Hosting`, `Upkeep`.
-- Explain how the project works, in the order a newcomer needs it: the big picture
-  (often a plain-text diagram in a code block), the pieces (a table), the repository
-  layout, then how to build, test, deploy and maintain it.
-- **Repository layout** is a code block with one line per top-level path and a short
-  aligned comment saying what it holds.
-- **Tables** for anything with the same few attributes per item: services and plans,
-  plugins and contents, fields and keys.
-- **Bulleted lists of behaviors** lead with a bold sentence, then the detail:
-  `- **Writes clean URLs.** Links point to ...`
-- Commands go in fenced code blocks, one command per block when they're run one after
-  another.
+- Headings follow the `heading-case` skill. Top-level sections are short Title Case names that say what the section explains: `How It Fits Together`, `Repository`, `The Build`, `Hosting`, `Upkeep`.
+- Explain how the project works, in the order a newcomer needs it: the big picture (often a plain-text diagram in a code block), the pieces (a table), the repository layout, then how to build, test, deploy and maintain it.
+- **Repository layout** is a code block with one line per top-level path and a short aligned comment saying what it holds.
+- **Tables** for anything with the same few attributes per item: services and plans, plugins and contents, fields and keys.
+- **Bulleted lists of behaviors** lead with a bold sentence, then the detail: `- **Writes clean URLs.** Links point to ...`
+- Commands go in fenced code blocks, one command per block when they're run one after another.
 
 ## Leave Out
 
 - A License section. The LICENSE file in the repo already says it.
-- Badges, a table of contents, and "Contributing" boilerplate, unless the user asks for
-  them.
-- Anything private if the repo is public: internal hostnames, project ids, colleagues'
-  or customers' names.
+- Badges, a table of contents, and "Contributing" boilerplate, unless the user asks for them.
+- Anything private if the repo is public: internal hostnames, project ids, colleagues' or customers' names.

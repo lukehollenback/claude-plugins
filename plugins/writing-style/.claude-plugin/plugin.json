@@ -1,6 +1,6 @@
 {
   "name": "writing-style",
-  "description": "The user's writing rules: heading and title case, and how READMEs are laid out.",
+  "description": "The user's writing rules: heading case, Markdown style, and README layout.",
   "author": {
     "name": "Luke Hollenback"
   },

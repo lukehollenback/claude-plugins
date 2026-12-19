@@ -45,7 +45,7 @@
       "name": "writing-style",
       "source": "./plugins/writing-style",
       "category": "productivity",
-      "description": "Heading and title case rules, and how READMEs are laid out."
+      "description": "The user's writing rules: heading case, Markdown style, and README layout."
     }
   ]
 }

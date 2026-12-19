@@ -5,9 +5,7 @@ description: Where a lesson from this session belongs (cross-project memory, pro
 
 # Learning Loop
 
-The user wants their tools to improve from working with them. A lesson only helps if it
-lands in the right place and stays correct, so offer saves; don't make them silently.
-The user's yes is the review step.
+The user wants their tools to improve from working with them. A lesson only helps if it lands in the right place and stays correct, so offer saves; don't make them silently. The user's yes is the review step.
 
 ## Where a Lesson Goes
 
@@ -23,8 +21,7 @@ The user's yes is the review step.
 
 Propose a change to the user's plugins (the `lukehollenback/claude-plugins` repo) when:
 
-- the same correction has come up in two or more projects, or a memory note already
-  records it from another project;
+- the same correction has come up in two or more projects, or a memory note already records it from another project;
 - a core rule was broken in a way the rule's wording allowed;
 - a standards skill is wrong, stale, or silent on something that kept costing time.
 
@@ -32,18 +29,12 @@ One incident is not a rule. Prefer a memory note until the pattern repeats.
 
 ## How to Offer It
 
-- At a natural pause (end of a task, after a correction), say in one or two lines what
-  you would save and where, and ask. Batch several into one ask.
+- At a natural pause (end of a task, after a correction), say in one or two lines what you would save and where, and ask. Batch several into one ask.
 - For a plugin change, don't edit the plugin from another project. Offer one of:
-  - a memory note whose first line starts `plugin-candidate:`, naming the plugin and
-    skill it would change and the exact wording you'd propose, which the
-    `review-learnings` skill in the plugins repo picks up later;
-  - if the plugins repo is attached to this session, a branch with the change, for the
-    user to review.
-- Write each memory note as one fact, with where it came from (project, date) and why
-  it matters.
+  - a memory note whose first line starts `plugin-candidate:`, naming the plugin and skill it would change and the exact wording you'd propose, which the `review-learnings` skill in the plugins repo picks up later;
+  - if the plugins repo is attached to this session, a branch with the change, for the user to review.
+- Write each memory note as one fact, with where it came from (project, date) and why it matters.
 
 ## When Memory and the Plugins Disagree
 
-Say so and ask which one holds. Don't quietly follow either. The answer is usually a
-plugin change or a memory note to correct.
+Say so and ask which one holds. Don't quietly follow either. The answer is usually a plugin change or a memory note to correct.
