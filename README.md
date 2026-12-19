@@ -26,6 +26,9 @@ Skills load only when they're relevant, so an enabled plugin you aren't using co
 
 On claude.ai, add this repository as a marketplace at [claude.ai/customize/plugins](https://claude.ai/customize/plugins) and turn on the plugins you want. They sync into chat, Cowork, and Claude Code sessions in the cloud and in the terminal.
 
+[!NOTE]
+> As of 2026-12-19, adding the marketplace from Claude Desktop does not seem to actually make the plugins available for cloud sessions or on other computers. It seems to just install them locally. So, make sure to add this marketplace from [claude.ai/customize/plugins](https://claude.ai/customize/plugins) in your browser, even if you mainly work out of Claude Desktop.
+
 From the Claude Code CLI alone:
 
 ```
