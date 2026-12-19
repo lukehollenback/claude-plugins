@@ -22,6 +22,10 @@ description: How to test and verify a change to this plugin marketplace, from un
 
 ## Gotchas
 
+- This repository uses SHA-256 object ids. A clone made with older git, or a tool that
+  assumes 40-character ids (including `actions/checkout`), fails. A fresh clone with
+  `git init --object-format=sha1` cannot push here.
+
 - The test suite checks hook matchers with bash regex; Claude Code matches with
   JavaScript regex. They agree for the plain alternations used here. If a matcher grows
   lookarounds or similar, verify it live instead.

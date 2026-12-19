@@ -105,3 +105,8 @@ acceptance criteria. Its wording is reviewed like any other change.
   skills don't collide with official plugins such as Supabase's.
 - **The Supabase project refs and names from the old doc were replaced with
   placeholders**, because this repo is public.
+- **The repository uses SHA-256 object ids.** It took that format from its first push,
+  and the user chose to keep it. `claude plugin marketplace add` and `plugin install`
+  work with it (checked with git 2.43). `actions/checkout` does not, so CI checks out
+  with plain git. Sync from claude.ai is not yet confirmed; if it fails, recreating the
+  repo as SHA-1 is the fallback.
