@@ -12,6 +12,7 @@ A marketplace of development and productivity plugins built for Claude and Claud
 | `spec-driven` | Development | Puts the core rules (spec → tests → code → commit, tests are sacred, fail fast) in context at session start and after compaction. Skills: `spec-standards` for the spec format, `learning-loop` for routing lessons into memory or back into these plugins. |
 | `swift-apple` | Development | Skills: `swift-standards`, `apple-design` (Human Interface Guidelines), `apple-release` (App Store release ritual). |
 | `ts-standards` | Development | Skill: `typescript-standards`. |
+| `py-standards` | Development | Skill: `python-standards` (uv for Python, environments, dependencies and scripts). |
 | `supabase-guard` | Development | Skill: `supabase-safety`. Hook: every Supabase MCP call that changes state asks for confirmation first. |
 | `glassmorphism` | Development | Skill: `glassmorphism` design system tokens and rules. |
 | `think-different` | Productivity | Skill: for non-routine asks, finds a flanking approach that beats the default answer. |

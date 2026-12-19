@@ -24,6 +24,12 @@
       "description": "TypeScript and TSX coding standards."
     },
     {
+      "name": "py-standards",
+      "source": "./plugins/py-standards",
+      "category": "development",
+      "description": "Python tooling standards: uv for everything."
+    },
+    {
       "name": "supabase-guard",
       "source": "./plugins/supabase-guard",
       "category": "database",

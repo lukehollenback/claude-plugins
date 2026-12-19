@@ -35,6 +35,7 @@ A marketplace of the user's development and productivity plugins, built for Clau
 | `spec-driven` | Core rules (SessionStart hook), `spec-standards`, `learning-loop` |
 | `swift-apple` | `swift-standards`, `apple-design`, `apple-release` |
 | `ts-standards` | `typescript-standards` |
+| `py-standards` | `python-standards` |
 | `supabase-guard` | `supabase-safety`, confirm-before-write hook |
 | `glassmorphism` | `glassmorphism` |
 | `think-different` | `think-different` |
@@ -87,4 +88,5 @@ This section is guidance for the model, not behavior a test can fail, so it has 
 - **The Supabase project refs and names from the old doc were replaced with placeholders**, because this repo is public.
 - **Title Case lowercases only minor words of three letters or fewer** (the AP and APA rule), not every preposition as Chicago does, so `Before Submitting` and `Read From Disk` stay capitalized.
 - **The README has no badges or License section** (the `readme-format` skill). The LICENSE file says it, and CI status is on the repo's Actions tab.
+- **The core rules don't tell Claude to delegate to subagents.** The old template and the user's local CLAUDE.md said to plan with the main model and hand tasks to cheaper subagents. Handing work off loses context both ways, and current models choose subagents well on their own for parallel or broad work, so that guidance was left out.
 - **The repository uses SHA-256 object ids.** It took that format from its first push, and the user chose to keep it. `claude plugin marketplace add` and `plugin install` work with it (checked with git 2.43). `actions/checkout` does not, so CI checks out with plain git. Sync from claude.ai is not yet confirmed; if it fails, recreating the repo as SHA-1 is the fallback.
