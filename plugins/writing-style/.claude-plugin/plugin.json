@@ -1,0 +1,9 @@
+{
+  "name": "writing-style",
+  "description": "The user's writing rules: heading and title case, and how READMEs are laid out.",
+  "author": {
+    "name": "Luke Hollenback"
+  },
+  "repository": "https://github.com/lukehollenback/claude-plugins",
+  "license": "Apache-2.0"
+}

@@ -3,7 +3,7 @@
   "owner": {
     "name": "Luke Hollenback"
   },
-  "description": "Luke Hollenback's Claude Code plugins: spec-driven development and per-stack standards.",
+  "description": "Marketplace of development and productivity plugins built for Claude and Claude Code.",
   "plugins": [
     {
       "name": "spec-driven",
@@ -34,6 +34,18 @@
       "source": "./plugins/glassmorphism",
       "category": "design",
       "description": "Glassmorphism design system tokens and rules."
+    },
+    {
+      "name": "think-different",
+      "source": "./plugins/think-different",
+      "category": "productivity",
+      "description": "For non-routine asks, finds a flanking approach that beats the default answer."
+    },
+    {
+      "name": "writing-style",
+      "source": "./plugins/writing-style",
+      "category": "productivity",
+      "description": "Heading and title case rules, and how READMEs are laid out."
     }
   ]
 }

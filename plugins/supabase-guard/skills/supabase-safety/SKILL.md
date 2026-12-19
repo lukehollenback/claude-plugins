@@ -9,7 +9,7 @@ Non-negotiable rules for every interaction with Supabase. Violating them has, in
 
 ---
 
-## 1. NEVER TOUCH THE `main` BRANCH WITHOUT EXPLICIT PERMISSION
+## 1. Never Touch the `main` Branch Without Explicit Permission
 
 The `main` branch of the Supabase project IS production. It backs the live `main` branch of the application. There is no dry-run, no preview, no undo. A dropped function on `main` breaks real signups for real users immediately.
 
@@ -20,7 +20,7 @@ The `main` branch of the Supabase project IS production. It backs the live `main
 
 Extrapolated out, never touch any Supabase branch that does not have the exact same name as the current working code branch without explicit permission.
 
-## 2. ALWAYS CONFIRM WHICH BRANCH YOU ARE ON BEFORE ANY SUPABASE CALL
+## 2. Always Confirm Which Branch You Are On Before Any Supabase Call
 
 `list_projects` only shows the root project, not its branches. The `main` and `dev` branches are **separate Postgres databases with separate PostgREST instances and separate migration histories.** Each branch has its own `project_ref` (a 20-character id), and the ref is the only reliable way to tell them apart. They are NOT interchangeable.
 
@@ -33,7 +33,7 @@ Before calling `apply_migration`, `execute_sql`, or any other Supabase MCP tool 
 
 If a curl dump, log entry, or error message references a hostname like `<ref>.supabase.co`, that `<ref>` identifies the branch. Match it to `list_branches` output before assuming which branch is involved.
 
-## 3. ALWAYS WRITE A MIGRATION FILE BEFORE APPLYING
+## 3. Always Write a Migration File Before Applying
 
 Every DDL change — including drops, renames, and "just this one quick fix" — must have a corresponding `.sql` file committed to `supabase/migrations/` **before** the `apply_migration` MCP call is made. Migrations applied only via MCP exist in Supabase's migration history table but are absent from the repo, so:
 
@@ -49,7 +49,7 @@ Workflow:
 
 No exceptions. "I'll add the file later" turns into "prod is broken because the file never got added."
 
-## 4. PROMOTION IS EXPLICIT, NOT IMPLIED
+## 4. Promotion Is Explicit, Not Implied
 
 When a change is ready to go from `dev` to `main`:
 
@@ -57,14 +57,14 @@ When a change is ready to go from `dev` to `main`:
 - Promotion means: apply the same migration files to `main` in the same order, AFTER confirming the dev branch is stable.
 - Never promote automatically because "it worked on dev."
 
-## 5. REGENERATE TYPES AFTER FUNCTION/COLUMN CHANGES
+## 5. Regenerate Types After Function/Column Changes
 
 Any time a function is added, renamed, dropped, or has its signature changed — or any time a table column changes — regenerate the project's generated types file (for example `src/lib/supabase/types.ts`) via `generate_typescript_types` and commit it. Stale types can pass local `tsc` and then fail the deploy build.
 
-## 6. POSTGREST SCHEMA CACHE IS REAL AND SLOW
+## 6. PostgREST Schema Cache Is Real and Slow
 
 PostgREST caches the function list. After a DDL change, the cache may take minutes to refresh on Supabase's hosted platform. `NOTIFY pgrst, 'reload schema'` and API restarts do not always help. If you hit PGRST202 "not found in schema cache" immediately after a DDL change, wait. Do not immediately rename/drop/recreate as a workaround — that compounds the problem and leaves debris.
 
-## 7. IF YOU ARE UNSURE, STOP AND ASK
+## 7. If You Are Unsure, Stop and Ask
 
 The cost of pausing to confirm is ~15 seconds. The cost of dropping a prod function is hours of scrambling and a broken signup flow for live users. Every time.

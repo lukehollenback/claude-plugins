@@ -111,7 +111,7 @@ for path in sorted(pathlib.Path("plugins").glob("*/skills/*/SKILL.md")):
     if not m:
         print(f"S1\t{path}: no frontmatter"); continue
     fields = dict(line.split(":", 1) for line in m.group(1).splitlines() if re.match(r"^[A-Za-z_-]+:", line))
-    fields = {k.strip(): v.strip() for k, v in fields.items()}
+    fields = {k.strip(): v.strip().strip(chr(34) + chr(39)) for k, v in fields.items()}
     if fields.get("name") != path.parent.name:
         print(f"S1\t{path}: name {fields.get('name')!r} != {path.parent.name!r}")
     desc = fields.get("description", "")
@@ -121,7 +121,8 @@ for path in sorted(pathlib.Path("plugins").glob("*/skills/*/SKILL.md")):
     if extra:
         print(f"S2\t{path}: keys not accepted on claude.ai: {sorted(extra)}")
 PY
-)"
+)" || skill_report="S1	skill checker crashed (exit $?)
+S2	skill checker crashed"
 grep -q '^S1' <<<"$skill_report" && fail "AC-S1 skill frontmatter" "$(grep '^S1' <<<"$skill_report")" || pass "AC-S1 every skill has a matching name and a description"
 grep -q '^S2' <<<"$skill_report" && fail "AC-S2 skill frontmatter keys" "$(grep '^S2' <<<"$skill_report")" || pass "AC-S2 skills use only keys claude.ai accepts"
 
@@ -132,6 +133,20 @@ bad="$(ls -d plugins/*/bin plugins/*/CLAUDE.md 2>/dev/null || true)"
 # AC-S4
 stale="$(grep -rlE 'RULES\.md|CODING_STANDARDS[^ ]*\.md|DESIGN-STANDARDS[^ ]*\.md' plugins || true)"
 [[ -z "$stale" ]] && pass "AC-S4 no skill refers to the old template docs" || fail "AC-S4 no skill refers to the old template docs" "$stale"
+
+# AC-S5
+s5_bad=""
+while IFS= read -r name; do
+  for part in hooks agents; do
+    [[ -e "plugins/$name/$part" ]] && s5_bad+="plugins/$name/$part "
+  done
+  jq -e '.hooks or .agents' "plugins/$name/.claude-plugin/plugin.json" >/dev/null 2>&1 && s5_bad+="plugins/$name/.claude-plugin/plugin.json "
+done < <(jq -r '.plugins[] | select(.category == "productivity") | .name' "$MARKET")
+[[ -z "$s5_bad" ]] && pass "AC-S5 productivity plugins have no hooks or agents" || fail "AC-S5 productivity plugins have no hooks or agents" "$s5_bad"
+
+# AC-W1
+heading_report="$(python3 "$ROOT/tests/check-headings.py" "$ROOT" 2>&1)" || heading_report="heading checker crashed: $heading_report"
+[[ -z "$heading_report" ]] && pass "AC-W1 headings are Title Case or punctuated sentence case" || fail "AC-W1 headings are Title Case or punctuated sentence case" "$heading_report"
 
 echo
 echo "$PASS passed, $FAIL failed."

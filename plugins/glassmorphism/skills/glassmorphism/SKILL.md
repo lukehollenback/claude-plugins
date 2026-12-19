@@ -116,7 +116,7 @@ All interactive state changes must be animated. No instant visual jumps.
 
 ## 2. Theming
 
-### Light (default)
+### Light (Default)
 
 All token values above are light theme. Cool gray background, white surfaces, slate text.
 

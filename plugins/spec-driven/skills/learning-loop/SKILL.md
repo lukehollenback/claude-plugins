@@ -9,7 +9,7 @@ The user wants their tools to improve from working with them. A lesson only help
 lands in the right place and stays correct, so offer saves; don't make them silently.
 The user's yes is the review step.
 
-## Where a lesson goes
+## Where a Lesson Goes
 
 | What you learned | Where it goes |
 |---|---|
@@ -19,7 +19,7 @@ The user's yes is the review step.
 | A rule or standard that belongs in one of the user's plugins (see below) | A proposed plugin change |
 | Something only this conversation needs | Nowhere |
 
-## When a lesson is a plugin change
+## When a Lesson Is a Plugin Change
 
 Propose a change to the user's plugins (the `lukehollenback/claude-plugins` repo) when:
 
@@ -30,7 +30,7 @@ Propose a change to the user's plugins (the `lukehollenback/claude-plugins` repo
 
 One incident is not a rule. Prefer a memory note until the pattern repeats.
 
-## How to offer it
+## How to Offer It
 
 - At a natural pause (end of a task, after a correction), say in one or two lines what
   you would save and where, and ask. Batch several into one ask.
@@ -43,7 +43,7 @@ One incident is not a rule. Prefer a memory note until the pattern repeats.
 - Write each memory note as one fact, with where it came from (project, date) and why
   it matters.
 
-## When memory and the plugins disagree
+## When Memory and the Plugins Disagree
 
 Say so and ask which one holds. Don't quietly follow either. The answer is usually a
 plugin change or a memory note to correct.

@@ -1,4 +1,4 @@
-# claude-plugins
+# Claude Plugins
 
 [![Tests](https://github.com/lukehollenback/claude-plugins/actions/workflows/tests.yml/badge.svg)](https://github.com/lukehollenback/claude-plugins/actions/workflows/tests.yml)
 
@@ -38,7 +38,7 @@ Plugins have no `version`, so every commit counts as an update. Turn on auto-upd
 this marketplace in `/plugin` → Marketplaces, or run `/plugin marketplace update
 lukehollenback`.
 
-## How lessons get back in here
+## How Lessons Get Back In
 
 The `learning-loop` skill offers to save lessons as you work: preferences to
 cross-project memory, project gotchas to project memory, build steps to the project's

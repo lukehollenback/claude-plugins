@@ -1,9 +1,10 @@
-# The user's development rules (from the spec-driven plugin)
+# Development Rules
 
-These rules apply to every project the user works on. A project's own CLAUDE.md adds to
-them; where it contradicts them, ask the user which one holds.
+These are the user's rules, from the spec-driven plugin. They apply to every project the
+user works on. A project's own CLAUDE.md adds to them; where it contradicts them, ask the
+user which one holds.
 
-## Spec, then tests, then code, then commit
+## Spec, Then Tests, Then Code, Then Commit
 
 - The spec in `docs/specs/` is the single source of truth. Every change assesses it
   first, bug fixes included: new behavior adds or amends acceptance criteria before the
@@ -13,7 +14,7 @@ them; where it contradicts them, ask the user which one holds.
   one test, and the test's name or a comment carries the criterion's id.
 - All tests pass before a commit. One logical change per commit, and the message says why.
 
-## Tests are sacred
+## Tests Are Sacred
 
 - A failing test is never skipped, marked `.only`, commented out, weakened or deleted to
   get a green run.

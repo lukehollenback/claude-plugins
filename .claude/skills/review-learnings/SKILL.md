@@ -8,7 +8,7 @@ description: Review lessons proposed from other projects (memory notes starting 
 Lessons from other projects reach this repo as proposals. Nothing gets promoted without
 the user's yes.
 
-## 1. Gather the candidates
+## 1. Gather the Candidates
 
 - Memory: list notes with previews and read every note whose description or first line
   starts `plugin-candidate:`. If memory only shows this repo's own notes, say so plainly:
@@ -16,7 +16,7 @@ the user's yes.
   paste them in or file them as issues.
 - GitHub: open issues in `lukehollenback/claude-plugins` labeled `learning`.
 
-## 2. Judge each one
+## 2. Judge Each One
 
 For each candidate, read the plugin text it would change, then put it in one of these
 groups:
@@ -31,7 +31,7 @@ groups:
 Also check that it doesn't contradict another rule or skill. If it does, bring both to
 the user.
 
-## 3. Present, then change
+## 3. Present, Then Change
 
 - Show the user a short table: candidate, source, group, and the exact wording you'd
   add or change. Wait for their decision on each one.

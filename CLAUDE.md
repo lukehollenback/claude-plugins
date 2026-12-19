@@ -1,14 +1,14 @@
-# claude-plugins
+# Claude Plugins
 
-A Claude Code plugin marketplace for the user's development standards. The spec is
-`docs/specs/claude-plugins.md`; read it before changing anything here.
+A marketplace of the user's development and productivity plugins for Claude and Claude
+Code. The spec is `docs/specs/claude-plugins.md`; read it before changing anything here.
 
 The core rules apply to this repo too. They are imported here so they load even without
 the plugin installed:
 
 @plugins/spec-driven/core-rules.md
 
-## Working in this repo
+## Working in This Repo
 
 - The verify skill (`.claude/skills/verify/SKILL.md`) says how to test a change.
 - Lessons proposed from other projects are reviewed with the `review-learnings` skill.

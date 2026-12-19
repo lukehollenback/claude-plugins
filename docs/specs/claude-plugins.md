@@ -1,8 +1,8 @@
-# claude-plugins
+# Claude Plugins
 
-A Claude Code plugin marketplace holding the user's development standards. It replaces
-`lukehollenback/claude-template`, which copied docs into each project and injected them
-through hooks.
+A marketplace of the user's development and productivity plugins, built for Claude and
+Claude Code. Its development plugins replace `lukehollenback/claude-template`, which
+copied docs into each project and injected them through hooks.
 
 ## 1. Goals & Non-Goals
 
@@ -12,6 +12,9 @@ through hooks.
   without per-project setup beyond enabling plugins.
 - Standards that apply only to some stacks load only when they are relevant.
 - Lessons learned in any project flow back into these plugins through a reviewed path.
+- Productivity skills the user relies on outside coding (thinking, writing) live here
+  too, versioned and tested like the rest, and work in Claude chat as well as Claude
+  Code.
 
 **Non-Goals**
 
@@ -46,8 +49,13 @@ through hooks.
 | `ts-standards` | `typescript-standards` |
 | `supabase-guard` | `supabase-safety`, confirm-before-write hook |
 | `glassmorphism` | `glassmorphism` |
+| `think-different` | `think-different` |
+| `writing-style` | `heading-case`, `readme-format` |
 
-### 3.1 Core rules hook
+Each marketplace entry has a `category`. Development plugins are `development`,
+`database` or `design`; plugins meant for any Claude surface are `productivity`.
+
+### 3.1 Core Rules Hook
 
 `spec-driven` prints `core-rules.md` on SessionStart for `startup`, `resume`, `clear`
 and `compact`, so the rules are in context from the first turn and come back after
@@ -58,7 +66,7 @@ compaction.
 - AC-H3: The SessionStart hook's matcher covers `startup`, `resume`, `clear` and
   `compact`.
 
-### 3.2 Supabase guard
+### 3.2 Supabase Guard
 
 `supabase-guard` asks the user to confirm every Supabase MCP call that changes state.
 Reads such as `list_tables` pass without a prompt. `execute_sql` always prompts, reads
@@ -78,14 +86,28 @@ These plugins sync to claude.ai, where a skill with frontmatter keys beyond `nam
 and where a plugin with a top-level `bin/` directory cannot be installed.
 
 - AC-S1: Every `SKILL.md` has frontmatter whose `name` matches its directory and whose
-  `description` is non-empty and under 1,536 characters.
+  `description` is non-empty and under 1,536 characters. Values may be quoted, as YAML
+  allows.
 - AC-S2: Skill frontmatter uses only the keys claude.ai accepts.
 - AC-S3: No plugin has a top-level `bin/` directory or a `CLAUDE.md` (plugins do not load
   one).
 - AC-S4: No skill refers to the old template's doc files (`RULES.md`,
   `CODING_STANDARDS*.md`, `DESIGN-STANDARDS*.md`).
+- AC-S5: A plugin in the `productivity` category has no hooks and no agents, because
+  Claude chat ignores both.
 
-## 4. Learning loop
+### 3.4 Headings
+
+The user's rule (the `heading-case` skill) applies to this repo's own Markdown.
+
+- AC-W1: Every Markdown heading in the repo, outside code blocks, is either Title Case
+  (every word capitalized except minor words of three letters or fewer, first and last
+  word always capitalized, no end punctuation except `?`) or sentence case (first word
+  capitalized, ending in `.`, `?` or `!`). Code spans, numbering and words with their
+  own internal capitals (`iOS`, `SwiftUI`) are ignored. All-caps headings are neither
+  style.
+
+## 4. Learning Loop
 
 The `learning-loop` skill routes lessons to cross-project memory, project memory, the
 project's verify skill, or a proposed plugin change, and offers each save instead of
@@ -105,6 +127,11 @@ acceptance criteria. Its wording is reviewed like any other change.
   skills don't collide with official plugins such as Supabase's.
 - **The Supabase project refs and names from the old doc were replaced with
   placeholders**, because this repo is public.
+- **Title Case lowercases only minor words of three letters or fewer** (the AP and APA
+  rule), not every preposition as Chicago does, so `Before Submitting` and
+  `Read From Disk` stay capitalized.
+- **The README has no badges or License section** (the `readme-format` skill). The
+  LICENSE file says it, and CI status is on the repo's Actions tab.
 - **The repository uses SHA-256 object ids.** It took that format from its first push,
   and the user chose to keep it. `claude plugin marketplace add` and `plugin install`
   work with it (checked with git 2.43). `actions/checkout` does not, so CI checks out

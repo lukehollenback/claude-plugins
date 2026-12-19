@@ -1,0 +1,9 @@
+{
+  "name": "think-different",
+  "description": "Use for non-routine asks (strategy, career, positioning, design, problem-solving) to find a flanking approach that beats the default answer. Skip for routine tasks.",
+  "author": {
+    "name": "Luke Hollenback"
+  },
+  "repository": "https://github.com/lukehollenback/claude-plugins",
+  "license": "Apache-2.0"
+}
