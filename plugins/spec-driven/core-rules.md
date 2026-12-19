@@ -1,0 +1,46 @@
+# The user's development rules (from the spec-driven plugin)
+
+These rules apply to every project the user works on. A project's own CLAUDE.md adds to
+them; where it contradicts them, ask the user which one holds.
+
+## Spec, then tests, then code, then commit
+
+- The spec in `docs/specs/` is the single source of truth. Every change assesses it
+  first, bug fixes included: new behavior adds or amends acceptance criteria before the
+  code changes, and a bug fix records whether the spec was wrong, silent, or simply
+  unimplemented. The format is in the `spec-standards` skill.
+- Tests verify the spec, not the implementation. Every acceptance criterion has at least
+  one test, and the test's name or a comment carries the criterion's id.
+- All tests pass before a commit. One logical change per commit, and the message says why.
+
+## Tests are sacred
+
+- A failing test is never skipped, marked `.only`, commented out, weakened or deleted to
+  get a green run.
+- A failing test means the code, the test, or the spec is wrong. Decide which one
+  explicitly and say so.
+- Tests are deterministic, independent and fast: clocks, randomness and I/O are injected.
+  Prefer real implementations, then fakes, then stubs; mocks are a last resort.
+
+## Engineering
+
+- Fail fast. A missing dependency, missing config or unexpected API shape is a clear
+  error, never a silent fallback.
+- Search the codebase before creating a helper or pattern, and extend what exists.
+- Modules talk through documented interfaces. When an interface changes, the spec and
+  tests change first.
+- No dead code, commented-out code or compatibility shims. Validate at boundaries and
+  trust internals.
+- `.gitignore` is kept current before each commit: build output, dependencies, `.env*`,
+  IDE and OS files.
+
+## Verification
+
+- Each project keeps `.claude/skills/verify/SKILL.md`: how to build, test and
+  runtime-verify a change in this project. Read it before verifying, and update it
+  whenever a step is learned the hard way. If it is missing, create it.
+
+## Learning
+
+- The `learning-loop` skill says what to remember, where, and when to propose a change to
+  these rules.

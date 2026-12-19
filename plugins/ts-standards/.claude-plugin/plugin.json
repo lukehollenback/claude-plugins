@@ -1,0 +1,9 @@
+{
+  "name": "ts-standards",
+  "description": "TypeScript and TSX coding standards.",
+  "author": {
+    "name": "Luke Hollenback"
+  },
+  "repository": "https://github.com/lukehollenback/claude-plugins",
+  "license": "Apache-2.0"
+}

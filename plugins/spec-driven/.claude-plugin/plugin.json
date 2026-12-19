@@ -1,0 +1,9 @@
+{
+  "name": "spec-driven",
+  "description": "Spec-driven development with tests: always-on core rules, the spec format, and the learning loop that feeds lessons back into these plugins.",
+  "author": {
+    "name": "Luke Hollenback"
+  },
+  "repository": "https://github.com/lukehollenback/claude-plugins",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Puts the core development rules in context at session start and after compaction.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/session-start.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

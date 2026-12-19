@@ -1,0 +1,39 @@
+{
+  "name": "lukehollenback",
+  "owner": {
+    "name": "Luke Hollenback"
+  },
+  "description": "Luke Hollenback's Claude Code plugins: spec-driven development and per-stack standards.",
+  "plugins": [
+    {
+      "name": "spec-driven",
+      "source": "./plugins/spec-driven",
+      "category": "development",
+      "description": "Core rules for spec-driven development with tests, the spec format, and the learning loop. Install everywhere."
+    },
+    {
+      "name": "swift-apple",
+      "source": "./plugins/swift-apple",
+      "category": "development",
+      "description": "Swift, Apple design and App Store release standards."
+    },
+    {
+      "name": "ts-standards",
+      "source": "./plugins/ts-standards",
+      "category": "development",
+      "description": "TypeScript and TSX coding standards."
+    },
+    {
+      "name": "supabase-guard",
+      "source": "./plugins/supabase-guard",
+      "category": "database",
+      "description": "Supabase safety rules and a confirm-before-write hook."
+    },
+    {
+      "name": "glassmorphism",
+      "source": "./plugins/glassmorphism",
+      "category": "design",
+      "description": "Glassmorphism design system tokens and rules."
+    }
+  ]
+}
