@@ -5,7 +5,7 @@ description: How the user's repository READMEs are laid out: a centered header w
 
 # README Format
 
-The model to follow is the README of the user's `simplebase-website` repository.
+The model to follow is the README of [lukehollenback/claude-plugins](https://github.com/lukehollenback/claude-plugins), which uses this layout.
 
 ## Header
 
