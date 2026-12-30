@@ -9,7 +9,7 @@
       "name": "spec-driven",
       "source": "./plugins/spec-driven",
       "category": "development",
-      "description": "Core rules for spec-driven development with tests, the spec format, and the learning loop. Install everywhere."
+      "description": "Core rules for spec-driven development with tests, the spec format, the architectural decision log, and the learning loop. Install everywhere."
     },
     {
       "name": "swift-apple",

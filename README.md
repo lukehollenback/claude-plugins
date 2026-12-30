@@ -11,7 +11,7 @@ A marketplace of development and productivity plugins built for Claude and Claud
 
 | Plugin | Category | What It Does |
 |---|---|---|
-| `spec-driven` | Development | Puts the core rules (spec → tests → code → commit, tests are sacred, fail fast) in context at session start and after compaction. Skills: `spec-standards` for the spec format, `learning-loop` for routing lessons into memory or back into these plugins. |
+| `spec-driven` | Development | Puts the core rules (spec → tests → code → commit, tests are sacred, fail fast) in context at session start and after compaction. Skills: `spec-standards` for the spec format, `decision-log` for architectural decision records in `docs/decisions/`, `learning-loop` for routing lessons into memory or back into these plugins. |
 | `swift-apple` | Development | Skills: `swift-standards`, `apple-design` (Human Interface Guidelines), `apple-release` (App Store release ritual). |
 | `ts-standards` | Development | Skill: `typescript-standards`. |
 | `py-standards` | Development | Skill: `python-standards` (uv for Python, environments, dependencies and scripts). |
@@ -47,6 +47,6 @@ The `learning-loop` skill offers to save lessons as you work: preferences to cro
 
 ## Development
 
-The spec is [`docs/specs/claude-plugins.md`](docs/specs/claude-plugins.md). Run the tests with `tests/run.sh` (needs `jq`, `python3` and the `claude` CLI); CI runs them on every push.
+The spec is [`docs/specs/claude-plugins.md`](docs/specs/claude-plugins.md). Architectural decisions are in [`docs/decisions/`](docs/decisions/). Run the tests with `tests/run.sh` (needs `jq`, `python3` and the `claude` CLI); CI runs them on every push.
 
 The repository uses SHA-256 object ids, so clone it with a recent git, and expect tools that assume 40-character commit ids (such as `actions/checkout`) to fail.

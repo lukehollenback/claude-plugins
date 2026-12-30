@@ -9,6 +9,11 @@ These are the user's rules, from the spec-driven plugin. They apply to every pro
 - Tests verify the spec, not the implementation. Every acceptance criterion has at least one test, and the test's name or a comment carries the criterion's id.
 - All tests pass before a commit. Commit after each logical change, one change per commit, so rolling back is easy and a pull request reads as a clear log. The message says why.
 
+## Architectural Decisions
+
+- `docs/decisions/` holds the architectural decision log, one record (ADR) per file. Before designing a change, read the records that bear on it. An accepted record is binding; if it no longer fits, stop and raise it with the user instead of working around it.
+- A choice that shapes the architecture or would be costly to reverse gets a record, committed with the change. The user accepts it. The format, and what earns a record, are in the `decision-log` skill.
+
 ## Tests Are Sacred
 
 - A failing test is never skipped, marked `.only`, commented out, weakened or deleted to get a green run.

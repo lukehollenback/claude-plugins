@@ -14,6 +14,7 @@ The user wants their tools to improve from working with them. A lesson only help
 | A preference the user stated, or a correction to how you work, that applies beyond this project | Cross-project memory |
 | A fact or gotcha that only matters in this project | This project's memory |
 | A build, test or verification step learned the hard way | This project's `.claude/skills/verify/SKILL.md` |
+| An architectural decision and the reason for it | The project's `docs/decisions/` (the `decision-log` skill) |
 | A rule or standard that belongs in one of the user's plugins (see below) | A proposed plugin change |
 | Something only this conversation needs | Nowhere |
 

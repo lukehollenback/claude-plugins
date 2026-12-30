@@ -72,6 +72,14 @@ for source in startup resume clear compact; do
 done
 $h3_ok && pass "AC-H3 SessionStart matcher covers startup, resume, clear and compact"
 
+# AC-H6
+h6_ok=true
+for dir in plugins/spec-driven/skills/*/; do
+  name="$(basename "$dir")"
+  grep -qF "\`$name\`" "$rules" || { h6_ok=false; fail "AC-H6 core rules name the $name skill"; }
+done
+$h6_ok && pass "AC-H6 core rules name every spec-driven skill"
+
 # AC-H2
 guard="plugins/supabase-guard/scripts/confirm-write.sh"
 out="$(echo '{"hook_event_name":"PreToolUse","tool_name":"mcp__plugin_supabase_supabase__apply_migration","tool_input":{}}' | "$guard")"
@@ -143,6 +151,32 @@ while IFS= read -r name; do
   jq -e '.hooks or .agents' "plugins/$name/.claude-plugin/plugin.json" >/dev/null 2>&1 && s5_bad+="plugins/$name/.claude-plugin/plugin.json "
 done < <(jq -r '.plugins[] | select(.category == "productivity") | .name' "$MARKET")
 [[ -z "$s5_bad" ]] && pass "AC-S5 productivity plugins have no hooks or agents" || fail "AC-S5 productivity plugins have no hooks or agents" "$s5_bad"
+
+# AC-D1
+adr_report="$(python3 - 2>&1 <<'PY'
+import pathlib, re
+files = sorted(pathlib.Path("docs/decisions").iterdir())
+if not files:
+    print("docs/decisions is empty")
+numbers = [p.name[:4] for p in files]
+for path in files:
+    if not re.fullmatch(r"\d{4}(-[a-z0-9]+)+\.md", path.name):
+        print(f"{path}: not named NNNN-title-with-dashes.md"); continue
+    if numbers.count(path.name[:4]) > 1:
+        print(f"{path}: number is used more than once")
+    m = re.match(r"---\n(.*?)\n---\n", path.read_text(), re.S)
+    fields = dict(re.findall(r"^(\w+): *(.*?) *$", m.group(1), re.M)) if m else {}
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fields.get("date", "")):
+        print(f"{path}: no ISO date")
+    status = fields.get("status", "")
+    successor = re.fullmatch(r"superseded by ADR-(\d{4})", status)
+    if successor and successor.group(1) not in numbers:
+        print(f"{path}: superseding ADR-{successor.group(1)} does not exist")
+    elif not successor and status not in {"proposed", "accepted", "rejected", "deprecated"}:
+        print(f"{path}: invalid status {status!r}")
+PY
+)" || adr_report="decision record checker crashed: $adr_report"
+[[ -z "$adr_report" ]] && pass "AC-D1 decision records are well named, dated and have a valid status" || fail "AC-D1 decision records" "$adr_report"
 
 # AC-W1, AC-W2
 md_report="$(python3 "$ROOT/tests/check-markdown.py" "$ROOT" 2>&1)" || md_report="markdown checker crashed: $md_report"

@@ -32,7 +32,7 @@ A marketplace of the user's development and productivity plugins, built for Clau
 
 | Plugin | Contents |
 |---|---|
-| `spec-driven` | Core rules (SessionStart hook), `spec-standards`, `learning-loop` |
+| `spec-driven` | Core rules (SessionStart hook), `spec-standards`, `decision-log`, `learning-loop` |
 | `swift-apple` | `swift-standards`, `apple-design`, `apple-release` |
 | `ts-standards` | `typescript-standards` |
 | `py-standards` | `python-standards` |
@@ -49,6 +49,7 @@ Each marketplace entry has a `category`. Development plugins are `development`, 
 
 - AC-H1: The SessionStart script exits 0 and prints the whole of `core-rules.md`, which stays under the 10,000-character limit for hook context.
 - AC-H3: The SessionStart hook's matcher covers `startup`, `resume`, `clear` and `compact`.
+- AC-H6: `core-rules.md` names every skill `spec-driven` ships, so every session is told when each one applies.
 
 ### 3.2 Supabase Guard
 
@@ -81,7 +82,18 @@ The `learning-loop` skill routes lessons to cross-project memory, project memory
 
 This section is guidance for the model, not behavior a test can fail, so it has no acceptance criteria. Its wording is reviewed like any other change.
 
+## 5. Decision Log
+
+The `decision-log` skill has agents keep Architectural Decision Records (ADRs) in each project's `docs/decisions/`, next to its specs. The spec says what must hold; an ADR says why the architecture is shaped the way it is and what was rejected. The core rules carry the short version (read before designing, accepted is binding, record with the change) because a log that no session is told about goes unread. The skill carries the format, which is MADR (ADR-0001).
+
+How well agents choose and write records is guidance, not behavior a test can fail. The form of this repo's own log is testable:
+
+- AC-D1: Every file in `docs/decisions/` is named `NNNN-title-with-dashes.md` with a unique number, and its frontmatter has an ISO `date` and a `status` of `proposed`, `accepted`, `rejected`, `deprecated` or `superseded by ADR-NNNN`, where the superseding record exists.
+
 ## Resolved Decisions
+
+Architectural decisions made since the decision log was added are in `docs/decisions/` (§5). The architectural entries below predate it, and each moves there when it is next revisited.
+
 
 - **Skills over path-scoped rules for stack standards.** Plugins cannot ship `.claude/rules/`. A project that needs a standard loaded every time can add a one-line rule pointing at the skill.
 - **Plugin names avoid bare stack names** (`ts-standards`, `supabase-guard`) so their skills don't collide with official plugins such as Supabase's.
