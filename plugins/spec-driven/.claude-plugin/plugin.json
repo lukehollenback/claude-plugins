@@ -1,6 +1,6 @@
 {
   "name": "spec-driven",
-  "description": "Spec-driven development with tests: always-on core rules, the spec format, and the learning loop that feeds lessons back into these plugins.",
+  "description": "Spec-driven development with tests: always-on core rules, the spec format, the architectural decision log, and the learning loop that feeds lessons back into these plugins.",
   "author": {
     "name": "Luke Hollenback"
   },

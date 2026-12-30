@@ -14,7 +14,7 @@ Format for the specs that the core rules make the single source of truth. One sp
 1. **Goals & Non-Goals** → what the product is for and what it deliberately does not do. Each non-goal carries its reason, so the next reader knows whether it still holds.
 2. **Numbered sections per area** (`## 4. Behavior`, `### 4.2 Main app`), each describing behavior in present-tense prose: what the user sees, what the system does, what persists. A section that touches an earlier one cites it (`§4.9`).
 3. **Acceptance criteria per area**, listed under the section they verify, each with a stable id prefixed by the area (`AC-D14` dataset, `AC-B20` behavior, `AC-M8` monetization). Ids are never renumbered or reused; a retired criterion is deleted and its number left vacant.
-4. **Resolved Decisions** → an appendix of choices that were debated and settled, with the reason, so they are not relitigated.
+4. **Resolved Decisions** → an appendix of product and scope choices that were debated and settled, with the reason, so they are not relitigated. Architectural decisions go in `docs/decisions/` instead (the `decision-log` skill), and the section they shape cites them (`ADR-0007`).
 
 ## Writing Criteria
 
